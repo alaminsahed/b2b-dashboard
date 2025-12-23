@@ -1,4 +1,4 @@
-import { apiClient } from './axios.config'
+import { apiClient } from '../config'
 import type { DashboardData } from '../types/dashboard'
 
 export const dashboardService = {
@@ -19,4 +19,3 @@ export const dashboardService = {
 
 // Export individual function for backward compatibility
 export const fetchDashboardData = () => dashboardService.fetchDashboardData()
-

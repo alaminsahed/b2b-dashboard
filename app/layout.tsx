@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Sidebar } from '@/components/sidebar'
-import { Providers } from './providers'
+import { Providers } from '@/providers'
 import './globals.css'
 
 const _geist = Geist({ subsets: ['latin'] })
