@@ -1,66 +1,109 @@
-"use client"
+'use client'
 
-import { Card } from "@/components/ui/card"
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts"
+import { useId } from 'react'
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 
-const data = [
-  { month: "January 2025", value: 325000 },
-  { month: "February 2025", value: 290000 },
-  { month: "March 2025", value: 265000 },
-  { month: "April 2025", value: 490000 },
-  { month: "May 2025", value: 360000 },
-  { month: "June 2025", value: 485000 },
-]
+export interface RevenueChartData {
+  month: string
+  value: number
+}
 
-export function RevenueChart() {
+interface RevenueChartProps {
+  data: RevenueChartData[]
+  height?: number
+  strokeColor?: string
+  fillColor?: string
+  yAxisFormatter?: (value: number) => string
+  tooltipLabelFormatter?: (label: string) => string
+  tooltipValueFormatter?: (value: number) => string
+}
+
+export function RevenueChart({
+  data,
+  height = 412,
+  strokeColor = '#7940F3',
+  fillColor = '#4C00EE',
+  yAxisFormatter = (value) => `$${value / 1000}k`,
+  tooltipLabelFormatter = (label) => label,
+  tooltipValueFormatter = (value) => `$${value.toLocaleString()}`,
+}: RevenueChartProps) {
+  const gradientId = useId()
+
   return (
-    <Card className="p-6">
-      <div className="mb-6 flex items-center justify-between">
-        <h2 className="text-lg font-semibold">Revenue Trend</h2>
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <div className="h-px w-6 bg-accent" />
-          Current
-        </div>
-      </div>
-      <ResponsiveContainer width="100%" height={300}>
-        <AreaChart data={data}>
-          <defs>
-            <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="hsl(var(--accent))" stopOpacity={0.3} />
-              <stop offset="95%" stopColor="hsl(var(--accent))" stopOpacity={0.05} />
-            </linearGradient>
-          </defs>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
-          <XAxis
-            dataKey="month"
-            axisLine={false}
-            tickLine={false}
-            tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
-          />
-          <YAxis
-            axisLine={false}
-            tickLine={false}
-            tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
-            tickFormatter={(value) => `$${value / 1000}k`}
-          />
-          <Tooltip
-            content={({ active, payload }) => {
-              if (active && payload && payload.length) {
-                return (
-                  <div className="rounded-lg border bg-popover p-2 shadow-lg">
-                    <p className="text-xs font-medium text-popover-foreground">{payload[0].payload.month}</p>
-                    <p className="text-sm font-bold text-popover-foreground">
-                      Open AR: ${(payload[0].value as number).toLocaleString()}
-                    </p>
-                  </div>
-                )
-              }
-              return null
-            }}
-          />
-          <Area type="monotone" dataKey="value" stroke="hsl(var(--accent))" strokeWidth={2} fill="url(#colorValue)" />
-        </AreaChart>
-      </ResponsiveContainer>
-    </Card>
+    <ResponsiveContainer width='100%' height={height}>
+      <AreaChart data={data} margin={{ top: 0, right: 0, left: 0, bottom: 0 }}>
+        <defs>
+          <linearGradient id={gradientId} x1='0%' y1='0%' x2='0%' y2='100%'>
+            <stop offset='0%' stopColor={fillColor} stopOpacity={0.46} />
+            <stop offset='100%' stopColor={fillColor} stopOpacity={0} />
+          </linearGradient>
+        </defs>
+        <CartesianGrid
+          strokeDasharray='3 3'
+          vertical={false}
+          stroke='#E7E7ED'
+          opacity={0.5}
+        />
+        <XAxis
+          dataKey='month'
+          axisLine={false}
+          tickLine={false}
+          tick={{
+            fill: '#615591',
+            fontSize: 12,
+            fontFamily: 'SF Compact Text',
+          }}
+          interval={0}
+        />
+        <YAxis
+          axisLine={false}
+          tickLine={false}
+          tick={{
+            fill: '#9797A4',
+            fontSize: 12,
+            fontFamily: 'SF Compact Display',
+          }}
+          tickFormatter={yAxisFormatter}
+        />
+        <Tooltip
+          content={({ active, payload, label }) => {
+            if (active && payload && payload.length) {
+              return (
+                <div
+                  className='rounded-lg border bg-white p-3 shadow-lg'
+                  style={{ borderColor: '#E7E7ED' }}
+                >
+                  <p
+                    className='text-xs font-medium mb-1'
+                    style={{ color: '#615591', fontFamily: 'SF Compact Text' }}
+                  >
+                    {tooltipLabelFormatter(label)}
+                  </p>
+                  <p className='text-sm font-bold' style={{ color: '#3C2C63' }}>
+                    {tooltipValueFormatter(payload[0].value as number)}
+                  </p>
+                </div>
+              )
+            }
+            return null
+          }}
+        />
+        <Area
+          type='monotone'
+          dataKey='value'
+          stroke={strokeColor}
+          strokeWidth={2}
+          fill={`url(#${gradientId})`}
+        />
+      </AreaChart>
+    </ResponsiveContainer>
   )
 }
