@@ -2,16 +2,11 @@
 
 import { RevenueChart, type RevenueChartData } from '@/components/revenue-chart'
 
-const chartData: RevenueChartData[] = [
-  { month: 'January 2025', value: 450000 },
-  { month: 'February 2025', value: 350000 },
-  { month: 'March 2025', value: 100000 },
-  { month: 'April 2025', value: 480000 },
-  { month: 'May 2025', value: 350000 },
-  { month: 'June 2025', value: 450000 },
-]
+interface RevenueTrendChartProps {
+  data: RevenueChartData[]
+}
 
-export function RevenueTrendChart() {
+export function RevenueTrendChart({ data }: RevenueTrendChartProps) {
   return (
     <div className='flex flex-col items-start gap-6 w-full rounded-lg'>
       <div className='flex justify-between items-start w-full'>
@@ -40,7 +35,7 @@ export function RevenueTrendChart() {
       {/* Reusable Chart Component */}
       <div className='w-full'>
         <RevenueChart
-          data={chartData}
+          data={data}
           height={412}
           strokeColor='#7940F3'
           fillColor='#4C00EE'

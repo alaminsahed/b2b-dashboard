@@ -6,10 +6,22 @@ import { MetricsGrid } from './_components/metrics-grid'
 import { RevenueTrendChart } from './_components/revenue-trend-chart'
 import { ItemsToReviewSection } from './_components/items-to-review-section'
 import { useState, useRef } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { fetchDashboardData } from '@/lib/services/dashboard'
 
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState('analytics')
   const reviewSectionRef = useRef<HTMLDivElement>(null)
+
+  const {
+    data: dashboardData,
+    isLoading,
+    isError,
+    error,
+  } = useQuery({
+    queryKey: ['dashboard'],
+    queryFn: fetchDashboardData,
+  })
 
   const handleAlertClick = () => {
     if (reviewSectionRef.current) {
@@ -20,38 +32,41 @@ export default function DashboardPage() {
     }
   }
 
-  const metrics = [
-    {
-      label: 'ARR',
-      value: '$25,560,000',
-      change: 'Up 2.3% this period (+$580,000)',
-      trend: 'up' as const,
-      color: '#14A877',
-    },
-    {
-      label: 'CASH BALANCE',
-      value: '$15,000,670',
-      change: 'Down 6.8% this period (-$1,098,330)',
-      trend: 'down' as const,
-      color: '#EB5757',
-    },
-    {
-      label: 'CASH BURN (6m Avg)',
-      value: '$1,100,453',
-      change: 'Up 12.2% this period',
-      trend: 'up' as const,
-      color: '#14A877',
-      subtitle: '15-month runway',
-    },
-    {
-      label: 'OPEN AR',
-      value: '$15,000,670',
-      change: 'Down 5.2% this period',
-      trend: 'down' as const,
-      color: '#EB5757',
-      subtitle: '$150,000 overdue',
-    },
-  ]
+  if (isLoading) {
+    return (
+      <div
+        className='w-full min-h-screen flex items-center justify-center'
+        style={{ background: '#F3F3F8' }}
+      >
+        <div className='text-center'>
+          <div className='animate-spin rounded-full h-12 w-12 border-b-2 border-[#7940F3] mx-auto mb-4'></div>
+          <p className='text-[#5F6073]'>Loading dashboard...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <div
+        className='w-full min-h-screen flex items-center justify-center'
+        style={{ background: '#F3F3F8' }}
+      >
+        <div className='text-center'>
+          <p className='text-[#EB5757] text-lg font-semibold mb-2'>
+            Failed to load dashboard data
+          </p>
+          <p className='text-[#5F6073] text-sm'>
+            {error instanceof Error ? error.message : 'An error occurred'}
+          </p>
+        </div>
+      </div>
+    )
+  }
+
+  if (!dashboardData) {
+    return null
+  }
 
   return (
     <div
@@ -70,12 +85,15 @@ export default function DashboardPage() {
         {/* Overview Card */}
         <div className='w-full flex flex-col items-start p-8 gap-8 bg-white border border-[#E7E7ED] rounded-lg'>
           <OverviewHeader onAlertClick={handleAlertClick} />
-          <MetricsGrid metrics={metrics} />
-          <RevenueTrendChart />
+          <MetricsGrid metrics={dashboardData.metrics} />
+          <RevenueTrendChart data={dashboardData.revenueTrend} />
         </div>
 
         {/* Items to Review Section */}
-        <ItemsToReviewSection ref={reviewSectionRef} />
+        <ItemsToReviewSection
+          ref={reviewSectionRef}
+          data={dashboardData.itemsToReview}
+        />
       </div>
     </div>
   )
