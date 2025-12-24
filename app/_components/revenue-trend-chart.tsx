@@ -31,8 +31,6 @@ export function RevenueTrendChart({ data }: RevenueTrendChartProps) {
           </div>
         </div>
       </div>
-
-      {/* Reusable Chart Component */}
       <div className='w-full'>
         <RevenueChart
           data={data}

@@ -1,7 +1,8 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { Bookmark, ChevronDown } from 'lucide-react'
+import { SelectOptions } from '@/components/ui/select-options'
+import { Bookmark, ChevronDown, Check, X } from 'lucide-react'
 import { useState, forwardRef } from 'react'
 
 interface ItemDetail {
@@ -31,116 +32,107 @@ export const ItemsToReviewSection = forwardRef<
   HTMLDivElement,
   ItemsToReviewSectionProps
 >(({ data }, ref) => {
-  const [isCollapsed, setIsCollapsed] = useState(false)
+  const [collapsedItems, setCollapsedItems] = useState<Set<number>>(new Set())
   const [isHighlighted, setIsHighlighted] = useState(false)
+
+  const recipients = [
+    { label: 'Finance Team', value: 'finance-team' },
+    { label: 'Sales Team', value: 'sales-team' },
+    { label: 'Customer Success', value: 'customer-success' },
+    { label: 'Operations', value: 'operations' },
+  ]
+
+  const toggleCollapse = (itemId: number) => {
+    setCollapsedItems((prev) => {
+      const next = new Set(prev)
+      if (next.has(itemId)) {
+        next.delete(itemId)
+      } else {
+        next.add(itemId)
+      }
+      return next
+    })
+  }
 
   return (
     <div className='w-full flex flex-col items-start p-8 gap-6 bg-white border border-[#E7E7ED] rounded-lg'>
-      {/* Header */}
       <div className='flex items-start justify-between w-full'>
         <div className='flex flex-col gap-1'>
-          <h2
-            className='text-2xl font-medium leading-[29px]'
-            style={{ color: '#3C2C63' }}
-          >
+          <h2 className='text-2xl font-medium leading-[29px] text-[#3C2C63]'>
             Items to Review
           </h2>
-          <p
-            className='text-sm leading-[175%]'
-            style={{
-              color: '#5F6073',
-              fontFamily: 'SF Compact Display',
-            }}
-          >
+          <p className='text-sm leading-[175%] text-[#5F6073] font-[var(--font-compact)]'>
             Last updated on {data.lastUpdated}
           </p>
         </div>
         <Button
           variant='outline'
           size='sm'
-          className='border-[#E7E7ED] text-[#5F6073] hover:bg-[#3C2C63]/10 bg-transparent'
+          className='border-[#E7E7ED] text-[#5F6073] hover:bg-[#3C2C63]/10 bg-transparent hover:text-[#3C2C63] cursor-pointer'
         >
           <Bookmark className='mr-2 h-4 w-4' />
           Saved Items to Review Later
         </Button>
       </div>
 
-      {/* Divider */}
-      <div className='w-full h-px' style={{ background: '#E7E7ED' }} />
+      <div className='w-full h-px bg-[#E7E7ED]' />
 
-      {/* Description */}
       {data.items.length === 0 ? (
-        <p
-          className='text-sm leading-[175%]'
-          style={{ color: '#5F6073', fontFamily: 'SF Compact Display' }}
-        >
+        <p className='text-sm leading-[175%] text-[#5F6073] font-[var(--font-compact)]'>
           No pending issues.
         </p>
       ) : (
-        <p
-          className='text-sm leading-[175%]'
-          style={{ color: '#5F6073', fontFamily: 'SF Compact Display' }}
-        >
+        <p className='text-sm leading-[175%] text-[#5F6073] font-[var(--font-compact)] font-[700]'>
           While you were away, we found {data.items.length} items for you to
           review:
         </p>
       )}
 
-      {/* Main Review Card - Past Due AR */}
-      {data.items.filter((item) => item.category === 'pastDueAR').length > 0 &&
-        data.items
-          .filter((item) => item.category === 'pastDueAR')
-          .map((item) => (
+      <div className='w-full flex flex-col gap-3'>
+        {data.items.map((item, index) => {
+          const hasDetails = item.details && item.details.length > 0
+          const isCollapsed = collapsedItems.has(item.id)
+          const isFirstItemWithDetails =
+            hasDetails &&
+            index ===
+              data.items.findIndex((i) => i.details && i.details.length > 0)
+
+          return (
             <div
               key={item.id}
-              ref={ref}
-              className='w-full flex flex-col items-start p-6 gap-4 rounded-lg transition-all duration-300'
-              style={{
-                background: '#F8F8FB',
-                border: isHighlighted
-                  ? '2px solid #7940F3'
-                  : '1px solid transparent',
-              }}
+              ref={isFirstItemWithDetails ? ref : undefined}
+              className={`w-full flex flex-col items-start p-6 gap-4 rounded-lg transition-all duration-300 bg-[#F8F8FB] ${
+                isHighlighted
+                  ? 'border-2 border-[#7940F3]'
+                  : 'border border-transparent'
+              }`}
             >
               <div className='flex items-center justify-between w-full'>
-                <h3
-                  className='text-base font-semibold leading-[175%]'
-                  style={{ color: '#3C2C63' }}
-                >
+                <h3 className='text-base font-semibold leading-[175%] text-[#3C2C63]'>
                   {item.title}
                 </h3>
                 <Button
                   variant='ghost'
                   size='sm'
-                  className='text-[#5F6073] hover:bg-white/50'
-                  onClick={() => setIsCollapsed(!isCollapsed)}
+                  className='text-[#5F6073] hover:bg-white/50 hover:text-[#3C2C63] cursor-pointer'
+                  onClick={() => toggleCollapse(item.id)}
                 >
                   <ChevronDown
-                    className={`h-4 w-4 mr-2 transition-transform ${isCollapsed ? 'rotate-180' : ''}`}
+                    className={`h-4 w-4 mr-2 transition-transform ${isCollapsed ? '' : 'rotate-180'}`}
                   />
                   {isCollapsed ? 'Expand' : 'Collapse'}
                 </Button>
               </div>
 
-              {!isCollapsed && (
+              {!isCollapsed && hasDetails && (
                 <div className='w-full flex flex-col gap-3'>
                   {item.details.map((detail, idx) => (
                     <div
                       key={idx}
-                      className='w-full flex flex-col items-start p-6 gap-4 rounded-lg'
-                      style={{
-                        background: '#FFFFFF',
-                        border: '1px solid #C1C1CE',
-                      }}
+                      className='w-full flex flex-col items-start p-6 gap-4 rounded-lg bg-white border border-[#C1C1CE]'
                     >
                       <div className='flex flex-col gap-2 w-full'>
-                        <p
-                          className='text-sm leading-[175%]'
-                          style={{
-                            color: '#3C2C63',
-                            fontFamily: 'SF Compact Display',
-                          }}
-                        >
+                        <p className='text-sm leading-[175%] text-[#3C2C63] font-[var(--font-compact)]'>
                           <span className='font-semibold'>
                             {detail.customerName}'s
                           </span>{' '}
@@ -154,13 +146,7 @@ export const ItemsToReviewSection = forwardRef<
                           </span>
                           .
                         </p>
-                        <p
-                          className='text-sm leading-[175%]'
-                          style={{
-                            color: '#5F6073',
-                            fontFamily: 'SF Compact Display',
-                          }}
-                        >
+                        <p className='text-sm leading-[175%] text-[#5F6073] font-[var(--font-compact)]'>
                           Total <span className='font-semibold'>Open AR</span>{' '}
                           on the account is{' '}
                           <span className='font-semibold'>
@@ -171,14 +157,10 @@ export const ItemsToReviewSection = forwardRef<
                       </div>
 
                       <div className='w-full flex flex-col gap-3'>
-                        <p
-                          className='text-sm font-medium leading-[175%]'
-                          style={{ color: '#3C2C63' }}
-                        >
+                        <p className='text-sm font-medium leading-[175%] text-[#3C2C63]'>
                           What would you like to do?
                         </p>
 
-                        {/* Radio options */}
                         <div className='flex flex-col gap-2'>
                           <label className='flex items-center gap-2 cursor-pointer'>
                             <input
@@ -187,20 +169,12 @@ export const ItemsToReviewSection = forwardRef<
                               defaultChecked
                               className='w-4 h-4 accent-[#7940F3]'
                             />
-                            <span
-                              className='text-sm leading-[175%]'
-                              style={{
-                                color: '#3C2C63',
-                                fontFamily: 'SF Compact Display',
-                              }}
-                            >
+                            <span className='text-sm leading-[175%] text-[#3C2C63] font-[var(--font-compact)]'>
                               Send internal Slack alert for follow-up to:{' '}
-                              <select
-                                className='text-sm border-none bg-transparent underline'
-                                style={{ color: '#5F6073' }}
-                              >
-                                <option>Select recipient</option>
-                              </select>
+                              <SelectOptions
+                                placeholder='Select recipient'
+                                options={recipients}
+                              />
                             </span>
                           </label>
 
@@ -210,36 +184,31 @@ export const ItemsToReviewSection = forwardRef<
                               name={`action-${item.id}-${idx}`}
                               className='w-4 h-4 accent-[#7940F3]'
                             />
-                            <span
-                              className='text-sm leading-[175%]'
-                              style={{
-                                color: '#3C2C63',
-                                fontFamily: 'SF Compact Display',
-                              }}
-                            >
+                            <span className='text-sm leading-[175%] text-[#3C2C63] font-[var(--font-compact)]'>
                               Draft email to customer reminding them of the open
                               invoice
                             </span>
                           </label>
                         </div>
 
-                        {/* Action buttons */}
                         <div className='flex items-center gap-3 w-full'>
-                          <Button className='flex-1 bg-transparent hover:bg-[#7940F3]/10 text-[#7940F3] border border-[#7940F3]'>
-                            ✓ Confirm Action
+                          <Button className='flex-1 bg-transparent hover:bg-[#7940F3]/10 text-[#7940F3] border border-[#7940F3] cursor-pointer'>
+                            <Check className='mr-2 h-4 w-4' />
+                            Confirm Action
                           </Button>
                           <Button
                             variant='outline'
-                            className='flex-1 border border-[#C1C1CE] text-[#5F6073] hover:bg-[#F8F8FB] bg-transparent'
+                            className='flex-1 bg-transparent hover:bg-[#F8F8FB] text-[#5F6073] text-[#5F6073] border border-[#C1C1CE] cursor-pointer hover:text-[#5F6073]'
                           >
                             <Bookmark className='mr-2 h-4 w-4' />
                             Remind Me Later
                           </Button>
                           <Button
                             variant='outline'
-                            className='flex-1 text-[#EB5757] hover:bg-[#EB5757]/10 border border-[#EB5757] bg-transparent'
+                            className='flex-1 bg-transparent hover:bg-[#EB5757]/10 text-[#EB5757] border border-[#EB5757] cursor-pointer hover:text-[#EB5757]'
                           >
-                            ✕ Dismiss and Delete
+                            <X className='mr-2 h-4 w-4' />
+                            Dismiss and Delete
                           </Button>
                         </div>
                       </div>
@@ -248,37 +217,9 @@ export const ItemsToReviewSection = forwardRef<
                 </div>
               )}
             </div>
-          ))}
-
-      {/* Collapsible sections - Other items */}
-      {data.items.filter((item) => item.category !== 'pastDueAR').length >
-        0 && (
-        <div className='w-full flex flex-col gap-3'>
-          {data.items
-            .filter((item) => item.category !== 'pastDueAR')
-            .map((item) => (
-              <div
-                key={item.id}
-                className='w-full border border-[#E7E7ED] rounded-lg'
-              >
-                <button className='flex w-full items-center justify-between px-6 py-4 text-left hover:bg-[#F8F8FB] transition-colors'>
-                  <span
-                    className='text-sm font-medium leading-[175%]'
-                    style={{ color: '#3C2C63' }}
-                  >
-                    {item.title}
-                  </span>
-                  <ChevronDown
-                    className='h-4 w-4'
-                    style={{ color: '#5F6073' }}
-                  />
-                </button>
-              </div>
-            ))}
-        </div>
-      )}
+          )
+        })}
+      </div>
     </div>
   )
 })
-
-ItemsToReviewSection.displayName = 'ItemsToReviewSection'
