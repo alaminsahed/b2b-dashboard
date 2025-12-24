@@ -34,7 +34,7 @@ export default function DashboardPage() {
   }
 
   if (isLoading) {
-    return <Loader message='Loading dashboard...' />
+    return <Loader message='Loading...' />
   }
 
   if (isError) {
