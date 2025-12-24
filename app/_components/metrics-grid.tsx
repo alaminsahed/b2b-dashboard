@@ -4,71 +4,82 @@ import { ArrowUpIcon } from 'lucide-react'
 
 interface Metric {
   label: string
-  value: string
-  change: string
+  timePeriod?: string
+  value: string | null
+  change: string | null
   trend: 'up' | 'down'
-  color: string
+  color?: string
   subtitle?: string
 }
 
 interface MetricsGridProps {
-  metrics: Metric[]
+  metrics?: Metric[]
 }
 
-export function MetricsGrid({ metrics }: MetricsGridProps) {
+const METRIC_LABELS = ['ARR', 'CASH BALANCE', 'CASH BURN', 'OPEN AR'] as const
+
+interface MetricItemProps {
+  baseLabel: string
+  metric?: Metric
+}
+
+function MetricItem({ baseLabel, metric }: MetricItemProps) {
+  const value = metric?.value || null
+  const change = metric?.change || null
+  const trend = metric?.trend || 'up'
+  const subtitle = metric?.subtitle
+  const timePeriod = metric?.timePeriod
+  const color = metric?.color || '#EB5757'
+  const isEmpty = !value || value === '—'
+
+  const finalLabel = timePeriod ? `${baseLabel} (${timePeriod})` : baseLabel
+
   return (
-    <div className='flex flex-row items-start p-8 gap-16 w-full bg-white border border-[#615591] rounded-lg'>
-      {metrics.map((metric, index) => (
-        <div key={index} className='flex flex-col items-start gap-1 flex-1'>
-          <span
-            className='text-sm leading-[175%]'
-            style={{
-              color: '#1D1D1D',
-              fontFamily: 'SF Compact Display',
-            }}
-          >
-            {metric.label}
+    <div className='flex flex-col items-start gap-1 flex-1 min-w-0'>
+      <span className='text-sm leading-[175%] text-[#1D1D1D] font-[var(--font-compact)]'>
+        {finalLabel}
+      </span>
+      <div className='flex flex-col items-start gap-0 w-full'>
+        <h3 className='text-[32px] font-semibold leading-[38px] text-[#3C2C63]'>
+          {value || '—'}
+        </h3>
+        {isEmpty ? (
+          <span className='text-base leading-[175%] text-[#5F6073] font-[var(--font-compact)]'>
+            {change || '—'}
           </span>
-          <div className='flex flex-col items-start gap-0'>
-            <h3
-              className='text-[32px] font-semibold leading-[38px]'
-              style={{ color: '#3C2C63' }}
-            >
-              {metric.value}
-            </h3>
-            <div
-              className={
-                metric.subtitle ? 'flex flex-col gap-0' : 'flex items-center gap-1'
-              }
-            >
-              <div className='flex items-center gap-1'>
-                <ArrowUpIcon
-                  className={`h-4 w-4 ${metric.trend === 'down' ? 'rotate-180' : ''}`}
-                  style={{ color: metric.color }}
-                />
-                <span
-                  className='text-base font-bold leading-[175%]'
-                  style={{ color: metric.color }}
-                >
-                  {metric.change}
-                </span>
-              </div>
-              {metric.subtitle && (
-                <span
-                  className='text-sm leading-[175%]'
-                  style={{
-                    color: '#5F6073',
-                    fontFamily: 'SF Compact Display',
-                  }}
-                >
-                  {metric.subtitle}
-                </span>
-              )}
+        ) : (
+          <div className='flex items-center gap-1 flex-wrap'>
+            <div className='flex items-center gap-1'>
+              <ArrowUpIcon
+                className={`h-4 w-4 flex-shrink-0 text-sm ${trend === 'down' ? 'rotate-180' : ''}`}
+                style={{ color }}
+              />
+              <span className='text-[12px] font-bold ' style={{ color }}>
+                {change || '—'}
+              </span>
             </div>
+            {subtitle && (
+              <>
+                <span className='text-[12px] text-[#D2BFFB] '>{' | '}</span>
+                <span className='text-[12px] text-[#5F6073] font-[var(--font-compact)]'>
+                  {subtitle}
+                </span>
+              </>
+            )}
           </div>
-        </div>
-      ))}
+        )}
+      </div>
     </div>
   )
 }
 
+export function MetricsGrid({ metrics = [] }: MetricsGridProps) {
+  return (
+    <div className='flex flex-row items-start p-8 gap-16 w-full bg-white border border-[#615591] rounded-lg'>
+      {METRIC_LABELS.map((baseLabel, index) => {
+        const metric = metrics.find((m) => m.label === baseLabel)
+        return <MetricItem key={index} baseLabel={baseLabel} metric={metric} />
+      })}
+    </div>
+  )
+}

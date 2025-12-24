@@ -104,6 +104,11 @@
 @theme inline {
   --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-compact: "SF Compact Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-family-compact: var(--font-compact);
+  
+  /* Tailwind font family utilities */
+  --font-family-sf-compact: var(--font-compact);
+  --font-family-sf-pro: var(--font-sans);
   --color-dime-pale-grey: #f8f8fb;
   --color-background: var(--background);
   --color-foreground: var(--foreground);

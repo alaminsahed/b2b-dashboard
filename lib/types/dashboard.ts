@@ -1,9 +1,10 @@
 export interface Metric {
   label: string
-  value: string
-  change: string
+  timePeriod?: string // Optional time period (e.g., "6m Avg", "3m Avg")
+  value: string | null
+  change: string | null
   trend: 'up' | 'down'
-  color: string
+  color?: string
   subtitle?: string
 }
 
@@ -28,7 +29,6 @@ export interface ReviewItem {
 
 export interface ItemsToReviewData {
   lastUpdated: string
-  totalItems: number
   items: ReviewItem[]
 }
 

@@ -19,7 +19,8 @@
       },
       {
         "id": 3,
-        "label": "CASH BURN (6m Avg)",
+        "label": "CASH BURN",
+        "timePeriod": "6m Avg",
         "value": "$1,100,453",
         "change": "Up 12.2% this period",
         "trend": "up",
@@ -33,7 +34,7 @@
         "change": "Down 5.2% this period",
         "trend": "down",
         "color": "#EB5757",
-        "subtitle": "$150,000 overdue"
+        "subtitle": "$1,500 overdue"
       }
     ],
     "revenueTrend": [
@@ -46,7 +47,6 @@
     ],
     "itemsToReview": {
       "lastUpdated": "August 1, 2025",
-      "totalItems": 3,
       "items": [
         {
           "id": 1,

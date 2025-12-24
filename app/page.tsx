@@ -5,6 +5,7 @@ import { OverviewHeader } from './_components/overview-header'
 import { MetricsGrid } from './_components/metrics-grid'
 import { RevenueTrendChart } from './_components/revenue-trend-chart'
 import { ItemsToReviewSection } from './_components/items-to-review-section'
+import { Loader } from '@/components/loader'
 import { useState, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { fetchDashboardData } from '@/lib/services/dashboard'
@@ -33,25 +34,12 @@ export default function DashboardPage() {
   }
 
   if (isLoading) {
-    return (
-      <div
-        className='w-full min-h-screen flex items-center justify-center'
-        style={{ background: '#F3F3F8' }}
-      >
-        <div className='text-center'>
-          <div className='animate-spin rounded-full h-12 w-12 border-b-2 border-[#7940F3] mx-auto mb-4'></div>
-          <p className='text-[#5F6073]'>Loading dashboard...</p>
-        </div>
-      </div>
-    )
+    return <Loader message='Loading dashboard...' />
   }
 
   if (isError) {
     return (
-      <div
-        className='w-full min-h-screen flex items-center justify-center'
-        style={{ background: '#F3F3F8' }}
-      >
+      <div className='w-full min-h-screen flex items-center justify-center bg-[#F3F3F8]'>
         <div className='text-center'>
           <p className='text-[#EB5757] text-lg font-semibold mb-2'>
             Failed to load dashboard data
@@ -64,35 +52,40 @@ export default function DashboardPage() {
     )
   }
 
-  if (!dashboardData) {
-    return null
+  const metrics = dashboardData?.metrics || []
+
+  const transformedRevenueTrend = dashboardData?.revenueTrend || []
+
+  const transformedItemsToReview = dashboardData?.itemsToReview || {
+    lastUpdated: new Date().toLocaleDateString('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+    }),
+    items: [],
   }
 
+  const itemsCount = transformedItemsToReview.items?.length || 0
+
   return (
-    <div
-      className='w-full min-h-screen flex flex-col rounded-tl-2xl rounded-tr-2xl overflow-hidden'
-      style={{
-        background: '#F3F3F8',
-      }}
-    >
-      {/* Tab Navigation */}
+    <div className='w-full min-h-screen flex flex-col rounded-tl-2xl rounded-tr-2xl overflow-hidden bg-[#F3F3F8]'>
       <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
 
-      <div className='w-full h-px' style={{ background: '#E7E7ED' }} />
+      <div className='w-full h-px bg-[#E7E7ED]' />
 
-      {/* Content */}
       <div className='w-full p-8 space-y-6'>
-        {/* Overview Card */}
         <div className='w-full flex flex-col items-start p-8 gap-8 bg-white border border-[#E7E7ED] rounded-lg'>
-          <OverviewHeader onAlertClick={handleAlertClick} />
-          <MetricsGrid metrics={dashboardData.metrics} />
-          <RevenueTrendChart data={dashboardData.revenueTrend} />
+          <OverviewHeader
+            onAlertClick={handleAlertClick}
+            itemsCount={itemsCount}
+          />
+          <MetricsGrid metrics={metrics} />
+          <RevenueTrendChart data={transformedRevenueTrend} />
         </div>
 
-        {/* Items to Review Section */}
         <ItemsToReviewSection
           ref={reviewSectionRef}
-          data={dashboardData.itemsToReview}
+          data={transformedItemsToReview}
         />
       </div>
     </div>

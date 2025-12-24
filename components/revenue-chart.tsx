@@ -50,7 +50,7 @@ export function RevenueChart({
           strokeDasharray='3 3'
           vertical={false}
           stroke='#E7E7ED'
-          opacity={0.5}
+          opacity={1}
         />
         <XAxis
           dataKey='month'
@@ -60,6 +60,7 @@ export function RevenueChart({
             fill: '#615591',
             fontSize: 12,
             fontFamily: 'SF Compact Text',
+            fontWeight: 400,
           }}
           interval={0}
         />
@@ -78,17 +79,20 @@ export function RevenueChart({
             if (active && payload && payload.length) {
               return (
                 <div
-                  className='rounded-lg border bg-white p-3 shadow-lg'
-                  style={{ borderColor: '#E7E7ED' }}
+                  className='rounded-lg border p-3 shadow-lg'
+                  style={{
+                    backgroundColor: '#1D1D1D',
+                    borderColor: '#E7E7ED',
+                  }}
                 >
                   <p
                     className='text-xs font-medium mb-1'
-                    style={{ color: '#615591', fontFamily: 'SF Compact Text' }}
+                    style={{ color: '#C1C1CE', fontFamily: 'SF Compact Text' }}
                   >
                     {tooltipLabelFormatter(label)}
                   </p>
-                  <p className='text-sm font-bold' style={{ color: '#3C2C63' }}>
-                    {tooltipValueFormatter(payload[0].value as number)}
+                  <p className='text-sm font-bold' style={{ color: '#FFFFFF' }}>
+                    Open AP: {tooltipValueFormatter(payload[0].value as number)}
                   </p>
                 </div>
               )
