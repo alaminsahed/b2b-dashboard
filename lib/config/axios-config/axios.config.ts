@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { toast } from 'sonner'
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
 
@@ -10,7 +11,7 @@ export const apiClient = axios.create({
   },
 })
 
-// Request interceptor
+
 apiClient.interceptors.request.use(
   (config) => {
     // Add auth token if available
@@ -25,15 +26,13 @@ apiClient.interceptors.request.use(
   }
 )
 
-// Response interceptor
+
 apiClient.interceptors.response.use(
   (response) => {
     return response
   },
   (error) => {
-    // Handle common errors
     if (error.response) {
-      // Server responded with error status
       switch (error.response.status) {
         case 401:
           // Unauthorized - redirect to login
@@ -41,25 +40,25 @@ apiClient.interceptors.response.use(
           break
         case 403:
           // Forbidden
-          console.error('Access forbidden')
+          toast.error('Access forbidden, please contact support')
           break
         case 404:
-          // Not found
-          console.error('Resource not found')
+          toast.error('Resource not found, please contact support')
+          
           break
         case 500:
           // Server error
-          console.error('Server error')
+          toast.error('Server error, please contact support')
           break
         default:
-          console.error('API Error:', error.response.data)
+          toast.error('API Error, please contact support')
       }
     } else if (error.request) {
       // Request made but no response received
-      console.error('Network error - no response received')
+      toast.error('Network error, please contact support')
     } else {
       // Something else happened
-      console.error('Error:', error.message)
+      toast.error('Error, please contact support')
     }
     return Promise.reject(error)
   }

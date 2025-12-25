@@ -1,6 +1,6 @@
 export interface Metric {
   label: string
-  timePeriod?: string // Optional time period (e.g., "6m Avg", "3m Avg")
+  timePeriod?: string
   value: string | null
   change: string | null
   trend: 'up' | 'down'
