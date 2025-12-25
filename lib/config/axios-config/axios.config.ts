@@ -1,11 +1,13 @@
 import axios from 'axios'
 import { toast } from 'sonner'
 
+// In production, use the API_BASE_URL from the environment variables and not use hardcoded url
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 10000, // 10 seconds
+  timeout: 10000, 
   headers: {
     'Content-Type': 'application/json',
   },
