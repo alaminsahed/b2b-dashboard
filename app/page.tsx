@@ -8,7 +8,7 @@ import { ItemsToReviewSection } from './_components/items-to-review-section'
 import { Loader } from '@/components/loader'
 import { useState, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { fetchDashboardData } from '@/lib/services/dashboard'
+import { fetchDashboardData } from '@/services/dashboard'
 
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState('analytics')
