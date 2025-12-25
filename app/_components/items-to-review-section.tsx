@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { SelectOptions } from '@/components/ui/select-options'
 import { Bookmark, ChevronDown, Check, X } from 'lucide-react'
 import { useState, forwardRef } from 'react'
+import { toast } from 'sonner'
 
 interface ItemDetail {
   customerName: string
@@ -26,12 +27,13 @@ interface ItemsToReviewData {
 
 interface ItemsToReviewSectionProps {
   data: ItemsToReviewData
+  refetchDashboardData: () => void
 }
 
 export const ItemsToReviewSection = forwardRef<
   HTMLDivElement,
   ItemsToReviewSectionProps
->(({ data }, ref) => {
+>(({ data, refetchDashboardData }, ref) => {
   const [collapsedItems, setCollapsedItems] = useState<Set<number>>(new Set())
 
   const recipients = [
@@ -51,6 +53,15 @@ export const ItemsToReviewSection = forwardRef<
       }
       return next
     })
+  }
+
+  const handleConfirmAction = () => {
+    // call the status change api
+    toast.success('Action confirmed', {
+      description:
+        'The action has been confirmed and the data has been updated.',
+    })
+    refetchDashboardData()
   }
 
   return (
@@ -191,7 +202,10 @@ export const ItemsToReviewSection = forwardRef<
                         </div>
 
                         <div className='flex items-center gap-3 w-full'>
-                          <Button className='flex-1 bg-transparent hover:bg-[#7940F3]/10 text-[#7940F3] border border-[#7940F3] cursor-pointer'>
+                          <Button
+                            className='flex-1 bg-transparent hover:bg-[#7940F3]/10 text-[#7940F3] border border-[#7940F3] cursor-pointer'
+                            onClick={handleConfirmAction}
+                          >
                             <Check className='mr-2 h-4 w-4' />
                             Confirm Action
                           </Button>
