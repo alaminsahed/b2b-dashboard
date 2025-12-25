@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -102,10 +102,13 @@
 }
 
 @theme inline {
-  --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-compact: "SF Compact Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-sans:
+    'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-compact:
+    'SF Compact Display', -apple-system, BlinkMacSystemFont, system-ui,
+    sans-serif;
   --font-family-compact: var(--font-compact);
-  
+
   /* Tailwind font family utilities */
   --font-family-sf-compact: var(--font-compact);
   --font-family-sf-pro: var(--font-sans);

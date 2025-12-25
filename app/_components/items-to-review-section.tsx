@@ -33,7 +33,6 @@ export const ItemsToReviewSection = forwardRef<
   ItemsToReviewSectionProps
 >(({ data }, ref) => {
   const [collapsedItems, setCollapsedItems] = useState<Set<number>>(new Set())
-  const [isHighlighted, setIsHighlighted] = useState(false)
 
   const recipients = [
     { label: 'Finance Team', value: 'finance-team' },
@@ -102,7 +101,7 @@ export const ItemsToReviewSection = forwardRef<
               key={item.id}
               ref={isFirstItemWithDetails ? ref : undefined}
               className={`w-full flex flex-col items-start p-6 gap-4 rounded-lg transition-all duration-300 bg-[#F8F8FB] ${
-                isHighlighted
+                !isCollapsed
                   ? 'border-2 border-[#7940F3]'
                   : 'border border-transparent'
               }`}
