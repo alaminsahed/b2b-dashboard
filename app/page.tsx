@@ -19,6 +19,7 @@ export default function DashboardPage() {
     isLoading,
     isError,
     error,
+    refetch,
   } = useQuery({
     queryKey: ['dashboard'],
     queryFn: fetchDashboardData,
@@ -86,6 +87,7 @@ export default function DashboardPage() {
         <ItemsToReviewSection
           ref={reviewSectionRef}
           data={transformedItemsToReview}
+          refetchDashboardData={refetch}
         />
       </div>
     </div>
