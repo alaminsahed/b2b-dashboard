@@ -1,0 +1,92 @@
+{
+  "metrics": [
+    {
+      "id": 1,
+      "label": "ARR",
+      "value": "$25,560,000",
+      "change": "Up 2.3% this period (+$580,000)",
+      "trend": "up",
+      "color": "#14A877"
+    },
+    {
+      "id": 2,
+      "label": "CASH BALANCE",
+      "value": "$15,000,670",
+      "change": "Down 6.8% this period (-$1,098,330)",
+      "trend": "down",
+      "color": "#EB5757"
+    },
+    {
+      "id": 3,
+      "label": "CASH BURN",
+      "timePeriod": "6m Avg",
+      "value": "$1,100,453",
+      "change": "Up 12.2% this period",
+      "trend": "up",
+      "color": "#14A877",
+      "subtitle": "15-month runway"
+    },
+    {
+      "id": 4,
+      "label": "OPEN AR",
+      "value": "$15,000,670",
+      "change": "Down 5.2% this period",
+      "trend": "down",
+      "color": "#EB5757",
+      "subtitle": "$1,500 overdue"
+    }
+  ],
+  "revenueTrend": [
+    { "month": "January 2025", "value": 450000 },
+    { "month": "February 2025", "value": 350000 },
+    { "month": "March 2025", "value": 100000 },
+    { "month": "April 2025", "value": 480000 },
+    { "month": "May 2025", "value": 350000 },
+    { "month": "June 2025", "value": 450000 }
+  ],
+  "itemsToReview": {
+    "lastUpdated": "August 1, 2025",
+    "items": [
+      {
+        "id": 1,
+        "category": "pastDueAR",
+        "title": "There is $30,000 in past due AR",
+        "details": [
+          {
+            "customerName": "John Haughn",
+            "daysOverdue": 61,
+            "pastDueAmount": 30000,
+            "totalOpenAR": 50000
+          },
+          {
+            "customerName": "Sarah Mitchell",
+            "daysOverdue": 45,
+            "pastDueAmount": 15000,
+            "totalOpenAR": 25000
+          },
+          {
+            "customerName": "Tech Solutions Inc",
+            "daysOverdue": 90,
+            "pastDueAmount": 75000,
+            "totalOpenAR": 120000
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "category": "newVendors",
+        "title": "Transaction from 3 new vendors",
+        "details": []
+      },
+      {
+        "id": 3,
+        "category": "misclassifications",
+        "title": "Review 2 misclassifications",
+        "details": []
+      }
+    ]
+  }
+}
+
+
+

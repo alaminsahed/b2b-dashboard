@@ -15,3 +15,8 @@
 
 // Import commands.js using ES2015 syntax:
 import './commands'
+
+// Set default viewport size for all tests
+beforeEach(() => {
+  cy.viewport(1920, 1080)
+})
