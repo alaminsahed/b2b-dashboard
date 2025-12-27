@@ -74,22 +74,24 @@ export default function DashboardPage() {
 
       <div className='w-full h-px bg-[#E7E7ED]' />
 
-      <div className='w-full p-8 space-y-6'>
-        <div className='w-full flex flex-col items-start p-8 gap-8 bg-white border border-[#E7E7ED] rounded-lg'>
-          <OverviewHeader
-            onAlertClick={handleAlertClick}
-            itemsCount={itemsCount}
-          />
-          <MetricsGrid metrics={metrics} />
-          <RevenueTrendChart data={transformedRevenueTrend} />
-        </div>
+      {activeTab === 'analytics' && (
+        <div className='w-full p-8 space-y-6'>
+          <div className='w-full flex flex-col items-start p-8 gap-8 bg-white border border-[#E7E7ED] rounded-lg'>
+            <OverviewHeader
+              onAlertClick={handleAlertClick}
+              itemsCount={itemsCount}
+            />
+            <MetricsGrid metrics={metrics} />
+            <RevenueTrendChart data={transformedRevenueTrend} />
+          </div>
 
-        <ItemsToReviewSection
-          ref={reviewSectionRef}
-          data={transformedItemsToReview}
-          refetchDashboardData={refetch}
-        />
-      </div>
+          <ItemsToReviewSection
+            ref={reviewSectionRef}
+            data={transformedItemsToReview}
+            refetchDashboardData={refetch}
+          />
+        </div>
+      )}
     </div>
   )
 }

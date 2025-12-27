@@ -33,7 +33,7 @@ export function TabNavigation({
             <button
               key={tab.id}
               onClick={() => onTabChange?.(tab.id)}
-              className={`transition-colors h-14 flex items-center ${
+              className={`transition-colors h-14 flex items-center cursor-pointer ${
                 isActive
                   ? 'text-[var(--dime-title-purple)] font-medium border-b-2 border-[var(--dime-title-purple)]'
                   : 'text-[var(--dime-body-grey)] hover:text-[var(--dime-title-purple)]'
