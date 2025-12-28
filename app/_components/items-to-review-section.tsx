@@ -144,7 +144,7 @@ export const ItemsToReviewSection = forwardRef<
                       <div className='flex flex-col gap-2 w-full'>
                         <p className='text-sm leading-[175%] text-[#3C2C63] font-[var(--font-compact)]'>
                           <span className='font-semibold'>
-                            {detail.customerName}'s
+                            {detail.customerName}&apos;s
                           </span>{' '}
                           account is now{' '}
                           <span className='font-semibold'>
