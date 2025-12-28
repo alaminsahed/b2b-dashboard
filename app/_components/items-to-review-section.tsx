@@ -5,25 +5,7 @@ import { SelectOptions } from '@/components/ui/select-options'
 import { Bookmark, ChevronDown, Check, X } from 'lucide-react'
 import { useState, forwardRef } from 'react'
 import { toast } from 'sonner'
-
-interface ItemDetail {
-  customerName: string
-  daysOverdue: number
-  pastDueAmount: number
-  totalOpenAR: number
-}
-
-interface ReviewItem {
-  id: number
-  category: string
-  title: string
-  details: ItemDetail[]
-}
-
-interface ItemsToReviewData {
-  lastUpdated: string
-  items: ReviewItem[]
-}
+import type { ItemsToReviewData } from '@/lib/types/dashboard'
 
 interface ItemsToReviewSectionProps {
   data: ItemsToReviewData

@@ -1,16 +1,7 @@
 'use client'
 
 import { ArrowUpIcon } from 'lucide-react'
-
-interface Metric {
-  label: string
-  timePeriod?: string
-  value: string | null
-  change: string | null
-  trend: 'up' | 'down'
-  color?: string
-  subtitle?: string
-}
+import type { Metric } from '@/lib/types/dashboard'
 
 interface MetricsGridProps {
   metrics?: Metric[]
