@@ -2,11 +2,11 @@
 
 import { Button } from '@/components/ui/button'
 import { ArrowLeft } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 
 interface TabNavigationProps {
   activeTab?: string
   onTabChange?: (tab: string) => void
-  onBackClick?: () => void
 }
 
 const tabs = [
@@ -22,8 +22,12 @@ const tabs = [
 export function TabNavigation({
   activeTab = 'analytics',
   onTabChange,
-  onBackClick,
 }: TabNavigationProps) {
+  const router = useRouter()
+
+  const handleBackClick = () => {
+    router.back()
+  }
   return (
     <div className='w-full flex items-center justify-between px-8 bg-[var(--dime-light-grey)]'>
       <nav className='flex items-center gap-6 text-sm h-14'>
@@ -48,8 +52,8 @@ export function TabNavigation({
       <Button
         variant='ghost'
         size='sm'
-        onClick={onBackClick}
-        className='text-[var(--dime-body-grey)] hover:bg-[var(--dime-title-purple)]/10'
+        onClick={handleBackClick}
+        className='text-[var(--dime-body-grey)] cursor-pointer hover:bg-[var(--dime-title-purple)]/10 hover:text-[var(--dime-title-purple)]'
       >
         <ArrowLeft className='mr-2 h-4 w-4' />
         Back to Dashboard
