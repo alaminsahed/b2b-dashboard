@@ -25,6 +25,14 @@
 npm install
 ```
 
+2. Create a `.env.local` file in the root directory:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3001
+```
+
+**Note:** The API URL defaults to `http://localhost:3001` if not set, but it's recommended to use the environment variable for production.
+
 ### Running the Application
 
 You need to run **two servers** simultaneously:
