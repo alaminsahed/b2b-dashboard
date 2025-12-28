@@ -10,6 +10,19 @@ global.ResizeObserver = jest.fn().mockImplementation(() => ({
   disconnect: jest.fn(),
 }))
 
+// Mock Next.js router
+jest.mock('next/navigation', () => ({
+  useRouter: jest.fn(() => ({
+    push: jest.fn(),
+    back: jest.fn(),
+    forward: jest.fn(),
+    refresh: jest.fn(),
+    prefetch: jest.fn(),
+  })),
+  usePathname: jest.fn(() => '/'),
+  useSearchParams: jest.fn(() => new URLSearchParams()),
+}))
+
 jest.mock('../../services/dashboard', () => ({
   fetchDashboardData: jest.fn(),
 }))
@@ -47,8 +60,6 @@ describe('DashboardPage', () => {
       </QueryClientProvider>
     )
 
-    // Check that something was rendered
-    // @ts-expect-error - jest-dom matcher types conflict with bundler module resolution
     expect(container.firstChild).toBeInTheDocument()
   })
 
@@ -61,9 +72,7 @@ describe('DashboardPage', () => {
       </QueryClientProvider>
     )
 
-    // Check that loading text exists - getByText throws if not found
     const loadingElement = screen.getByText('Loading...')
-    // @ts-expect-error - jest-dom matcher types conflict with bundler module resolution
     expect(loadingElement).toBeInTheDocument()
   })
 
@@ -84,15 +93,12 @@ describe('DashboardPage', () => {
       </QueryClientProvider>
     )
 
-    // Wait for the element to appear - findByText throws if not found within timeout
     const itemsToReview = await screen.findByText(
       'Items to Review',
       {},
       { timeout: 3000 }
     )
-    // @ts-expect-error - jest-dom matcher types conflict with bundler module resolution
+
     expect(itemsToReview).toBeInTheDocument()
-    // @ts-expect-error - jest-dom matcher types conflict with bundler module resolution
-    expect(itemsToReview).toHaveTextContent('Items to Review')
   })
 })
