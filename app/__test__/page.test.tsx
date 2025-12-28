@@ -38,7 +38,7 @@ describe('DashboardPage', () => {
     })
   }
 
-  it('renders the page', () => {
+  it('renders the page without crashing', () => {
     const queryClient = createQueryClient()
 
     const { container } = render(
@@ -47,7 +47,9 @@ describe('DashboardPage', () => {
       </QueryClientProvider>
     )
 
-    expect(container).toBeTruthy()
+    // Check that something was rendered
+    // @ts-expect-error - jest-dom matcher types conflict with bundler module resolution
+    expect(container.firstChild).toBeInTheDocument()
   })
 
   it('shows loading state initially', () => {
@@ -59,7 +61,10 @@ describe('DashboardPage', () => {
       </QueryClientProvider>
     )
 
-    expect(screen.getByText('Loading...')).toBeInTheDocument()
+    // Check that loading text exists - getByText throws if not found
+    const loadingElement = screen.getByText('Loading...')
+    // @ts-expect-error - jest-dom matcher types conflict with bundler module resolution
+    expect(loadingElement).toBeInTheDocument()
   })
 
   it('renders Items to Review section after data loads', async () => {
@@ -79,11 +84,15 @@ describe('DashboardPage', () => {
       </QueryClientProvider>
     )
 
+    // Wait for the element to appear - findByText throws if not found within timeout
     const itemsToReview = await screen.findByText(
       'Items to Review',
       {},
       { timeout: 3000 }
     )
+    // @ts-expect-error - jest-dom matcher types conflict with bundler module resolution
     expect(itemsToReview).toBeInTheDocument()
+    // @ts-expect-error - jest-dom matcher types conflict with bundler module resolution
+    expect(itemsToReview).toHaveTextContent('Items to Review')
   })
 })
