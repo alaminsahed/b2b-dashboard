@@ -174,3 +174,5 @@ The test suite covers:
 - `npm test` - Run unit tests
 - `npm run test:watch` - Run tests in watch mode
 - `npm run cypress:open` - Open Cypress test runner
+
+Video [https://drive.google.com/file/d/1gQ1e61KRy8nn8w10KOHP5N6_oym9oBHO/view?usp=sharing]
