@@ -27,15 +27,15 @@ function MetricItem({ baseLabel, metric }: MetricItemProps) {
 
   return (
     <div className='flex flex-col items-start gap-1 flex-1 min-w-0'>
-      <span className='text-sm leading-[175%] text-[#1D1D1D] font-[var(--font-compact)]'>
+      <span className='text-[11px] lg:text-xs xl:text-sm leading-tight lg:leading-[175%] text-[#1D1D1D] font-[var(--font-compact)]'>
         {finalLabel}
       </span>
       <div className='flex flex-col items-start gap-0 w-full'>
-        <h3 className='text-[32px] font-semibold leading-[38px] text-[#3C2C63]'>
+        <h3 className='text-[22px] lg:text-[26px] xl:text-[32px] font-semibold leading-tight xl:leading-[38px] text-[#3C2C63]'>
           {value || '—'}
         </h3>
         {isEmpty ? (
-          <span className='text-base leading-[175%] text-[#5F6073] font-[var(--font-compact)]'>
+          <span className='text-sm lg:text-base leading-[175%] text-[#5F6073] font-[var(--font-compact)]'>
             {change || '—'}
           </span>
         ) : (
@@ -66,7 +66,7 @@ function MetricItem({ baseLabel, metric }: MetricItemProps) {
 
 export function MetricsGrid({ metrics = [] }: MetricsGridProps) {
   return (
-    <div className='flex flex-row items-start p-8 gap-16 w-full bg-white border border-[#615591] rounded-lg'>
+    <div className='flex flex-row items-start p-4 lg:p-6 xl:p-8 gap-3 lg:gap-5 xl:gap-10 2xl:gap-16 w-full bg-white border border-[#615591] rounded-lg'>
       {METRIC_LABELS.map((baseLabel, index) => {
         const metric = metrics.find((m) => m.label === baseLabel)
         return <MetricItem key={index} baseLabel={baseLabel} metric={metric} />

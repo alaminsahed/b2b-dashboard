@@ -47,23 +47,23 @@ export const ItemsToReviewSection = forwardRef<
   }
 
   return (
-    <div className='w-full flex flex-col items-start p-8 gap-6 bg-white border border-[#E7E7ED] rounded-lg'>
-      <div className='flex items-start justify-between w-full'>
+    <div className='w-full flex flex-col items-start p-4 lg:p-6 xl:p-8 gap-4 lg:gap-6 bg-white border border-[#E7E7ED] rounded-lg'>
+      <div className='flex items-start justify-between w-full gap-4'>
         <div className='flex flex-col gap-1'>
-          <h2 className='text-2xl font-medium leading-[29px] text-[#3C2C63]'>
+          <h2 className='text-xl lg:text-2xl font-medium leading-tight lg:leading-[29px] text-[#3C2C63]'>
             Items to Review
           </h2>
-          <p className='text-sm leading-[175%] text-[#5F6073] font-[var(--font-compact)]'>
+          <p className='text-xs lg:text-sm leading-[175%] text-[#5F6073] font-[var(--font-compact)]'>
             Last updated on {data.lastUpdated}
           </p>
         </div>
         <Button
           variant='outline'
           size='sm'
-          className='border-[#E7E7ED] text-[#5F6073] hover:bg-[#3C2C63]/10 bg-transparent hover:text-[#3C2C63] cursor-pointer'
+          className='border-[#E7E7ED] text-[#5F6073] hover:bg-[#3C2C63]/10 bg-transparent hover:text-[#3C2C63] cursor-pointer whitespace-nowrap shrink-0'
         >
-          <Bookmark className='mr-2 h-4 w-4' />
-          Saved Items to Review Later
+          <Bookmark className='mr-2 h-3 w-3 lg:h-4 lg:w-4' />
+          <span className='inline'>Saved Items to Review Later</span>
         </Button>
       </div>
 
@@ -183,26 +183,26 @@ export const ItemsToReviewSection = forwardRef<
                           </label>
                         </div>
 
-                        <div className='flex items-center gap-3 w-full'>
+                        <div className='flex flex-col lg:flex-row items-stretch gap-2 lg:gap-3 w-full'>
                           <Button
-                            className='flex-1 bg-transparent hover:bg-[#7940F3]/10 text-[#7940F3] border border-[#7940F3] cursor-pointer'
+                            className='flex-1 bg-transparent hover:bg-[#7940F3]/10 text-[#7940F3] border border-[#7940F3] cursor-pointer text-xs lg:text-sm'
                             onClick={handleConfirmAction}
                           >
-                            <Check className='mr-2 h-4 w-4' />
+                            <Check className='mr-2 h-3 w-3 lg:h-4 lg:w-4' />
                             Confirm Action
                           </Button>
                           <Button
                             variant='outline'
-                            className='flex-1 bg-transparent hover:bg-[#F8F8FB] text-[#5F6073] text-[#5F6073] border border-[#C1C1CE] cursor-pointer hover:text-[#5F6073]'
+                            className='flex-1 bg-transparent hover:bg-[#F8F8FB] text-[#5F6073] text-[#5F6073] border border-[#C1C1CE] cursor-pointer hover:text-[#5F6073] text-xs lg:text-sm'
                           >
-                            <Bookmark className='mr-2 h-4 w-4' />
+                            <Bookmark className='mr-2 h-3 w-3 lg:h-4 lg:w-4' />
                             Remind Me Later
                           </Button>
                           <Button
                             variant='outline'
-                            className='flex-1 bg-transparent hover:bg-[#EB5757]/10 text-[#EB5757] border border-[#EB5757] cursor-pointer hover:text-[#EB5757]'
+                            className='flex-1 bg-transparent hover:bg-[#EB5757]/10 text-[#EB5757] border border-[#EB5757] cursor-pointer hover:text-[#EB5757] text-xs lg:text-sm'
                           >
-                            <X className='mr-2 h-4 w-4' />
+                            <X className='mr-2 h-3 w-3 lg:h-4 lg:w-4' />
                             Dismiss and Delete
                           </Button>
                         </div>

@@ -75,8 +75,8 @@ export default function DashboardPage() {
       <div className='w-full h-px bg-[#E7E7ED]' />
 
       {activeTab === 'analytics' && (
-        <div className='w-full p-8 space-y-6'>
-          <div className='w-full flex flex-col items-start p-8 gap-8 bg-white border border-[#E7E7ED] rounded-lg'>
+        <div className='w-full p-3 lg:p-6 xl:p-8 space-y-4 lg:space-y-6'>
+          <div className='w-full flex flex-col items-start p-3 lg:p-6 xl:p-8 gap-4 lg:gap-6 xl:gap-8 bg-white border border-[#E7E7ED] rounded-lg'>
             <OverviewHeader
               onAlertClick={handleAlertClick}
               itemsCount={itemsCount}
