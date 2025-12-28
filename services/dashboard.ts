@@ -7,6 +7,6 @@ export async function fetchDashboardData(): Promise<DashboardData> {
     const response = await apiClient.get<DashboardData>(API_ENDPOINTS.DASHBOARD)
     return response.data
   } catch (error) {
-    throw new Error('Failed to fetch dashboard data')
+    throw new Error(`Failed to fetch dashboard data: ${error}`)
   }
 }
