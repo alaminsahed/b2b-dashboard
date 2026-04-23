@@ -8,7 +8,7 @@
 - **Styling**: Tailwind CSS
 - **Charts**: Recharts
 - **Icons**: Lucide React
-- **Mock API**: JSON Server
+- **API**: Next.js Route Handlers (`/api/*`)
 
 ## Getting Started
 
@@ -25,55 +25,37 @@
 npm install
 ```
 
-2. Create a `.env.local` file in the root directory:
+2. (Optional) Create a `.env.local` file in the root directory:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:3001
+# Optional, only needed when using an external API
+NEXT_PUBLIC_API_URL=https://your-api-domain.com
 ```
 
-**Note:** The API URL defaults to `http://localhost:3001` if not set, but it's recommended to use the environment variable for production.
+**Note:** If `NEXT_PUBLIC_API_URL` is not set, the app uses the built-in Next.js API at `/api`.
 
 ### Running the Application
 
-You need to run **two servers** simultaneously:
-
-#### Option 1: Run in separate terminals
-
-**Terminal 1 - JSON Server (API):**
-
-```bash
-npm run api
-```
-
-This starts the mock API server on `http://localhost:3001`
-
-**Terminal 2 - Next.js Development Server:**
+Run the Next.js development server:
 
 ```bash
 npm run dev
 ```
 
-This starts the Next.js app on `http://localhost:3000`
-
-#### Option 2: Run both servers in one terminal
-
-```bash
-npm run api &
-npm run dev
-```
+This starts the Next.js app (including API routes) on `http://localhost:3000`
 
 ### Accessing the Application
 
-Once both servers are running:
+Once the server is running:
 
 - 📱 **Dashboard**: http://localhost:3000
-- 🔌 **API**: http://localhost:3001/dashboard
+- 🔌 **API**: http://localhost:3000/api/dashboard
 
 ## API Endpoints
 
-The mock API provides the following endpoints:
+The app provides the following endpoint:
 
-### GET `/dashboard`
+### GET `/api/dashboard`
 
 Returns all dashboard data including metrics, revenue trends, and items to review.
 
@@ -148,7 +130,7 @@ npm run cypress:open
   - `navigation.cy.ts` - Tests for navigation functionality
   - `navigate.cy.ts` - Tests for page navigation
 
-**Note:** Make sure both the API server (`npm run api`) and Next.js dev server (`npm run dev`) are running before executing Cypress tests.
+**Note:** Make sure the Next.js dev server (`npm run dev`) is running before executing Cypress tests.
 
 ### Test Coverage
 
@@ -168,7 +150,7 @@ The test suite covers:
 ## Available Scripts
 
 - `npm run dev` - Start Next.js development server
-- `npm run api` - Start JSON Server (mock API)
+- `npm run api` - Start JSON Server (legacy mock API, optional)
 - `npm run build` - Build for production
 - `npm start` - Start production server
 - `npm test` - Run unit tests

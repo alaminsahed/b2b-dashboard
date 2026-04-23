@@ -1,9 +1,8 @@
 import axios from 'axios'
 import { toast } from 'sonner'
 
-// In production, use the API_BASE_URL from the environment variables and not use hardcoded url
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
+// Default to same-origin Next.js API routes. Override with NEXT_PUBLIC_API_URL if needed.
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '/api'
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
