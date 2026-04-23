@@ -40,7 +40,7 @@ apiClient.interceptors.response.use(
           // window.location.href = '/login'
           break
         case 403:
-          // Forbidden
+          // Forbidden..
           toast.error('Access forbidden, please contact support')
           break
         case 404:
